@@ -13,7 +13,7 @@ export function DeleteButton({ onClick, label = "Delete" }: DeleteButtonProps) {
       variant="ghost"
       size="sm"
       onClick={onClick}
-      className="text-red-500 hover:text-red-700 hover:bg-red-50"
+      className="text-danger"
     >
       {label}
     </Button>

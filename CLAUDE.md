@@ -14,7 +14,7 @@ Personal Link Dashboard — a browser new-tab page that organizes links into cat
 | Database | SQLite (`dashboard.db` dev, `:memory:` tests) |
 | API Docs | Swagger UI at `/apidocs` |
 | Frontend | Next.js 16 (App Router) + TypeScript + React 19 |
-| UI | shadcn/ui + Tailwind CSS 4 + Radix UI |
+| UI | Bootstrap 5 + Radix UI |
 | Design Pattern | Atomic Design (atoms → molecules → organisms) |
 | Testing | pytest (backend), Jest 30 + React Testing Library (frontend) |
 

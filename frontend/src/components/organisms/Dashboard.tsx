@@ -17,21 +17,24 @@ export function Dashboard() {
   } = useCategories();
 
   if (loading) return <p className="text-center text-muted-foreground">Loading...</p>;
-  if (error) return <p className="text-center text-red-500">{error}</p>;
+  if (error) return <p className="text-center text-danger">{error}</p>;
 
   return (
-    <div className="space-y-6">
-      <CategoryForm onSubmit={addCategory} />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    <div>
+      <div className="mb-4">
+        <CategoryForm onSubmit={addCategory} />
+      </div>
+      <div className="row g-4">
         {categories.map((cat) => (
-          <CategoryGroup
-            key={cat.id}
-            category={cat}
-            onDeleteCategory={removeCategory}
-            onAddLink={addLink}
-            onDeleteLink={removeLink}
-            onUpdateLink={editLink}
-          />
+          <div key={cat.id} className="col-12 col-md-6 col-lg-4 col-xl-3">
+            <CategoryGroup
+              category={cat}
+              onDeleteCategory={removeCategory}
+              onAddLink={addLink}
+              onDeleteLink={removeLink}
+              onUpdateLink={editLink}
+            />
+          </div>
         ))}
       </div>
       {categories.length === 0 && (

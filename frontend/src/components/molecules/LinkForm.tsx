@@ -22,20 +22,20 @@ export function LinkForm({ categoryId, onSubmit }: LinkFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
+    <form onSubmit={handleSubmit} className="d-flex gap-2">
       <Input
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Link name"
         aria-label="Link name"
-        className="flex-1"
+        className="flex-grow-1"
       />
       <Input
         value={url}
         onChange={(e) => setUrl(e.target.value)}
         placeholder="https://..."
         aria-label="URL"
-        className="flex-1"
+        className="flex-grow-1"
       />
       <Button type="submit" size="sm">
         Add

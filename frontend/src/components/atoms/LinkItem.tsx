@@ -11,7 +11,7 @@ export function LinkItem({ name, url }: LinkItemProps) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-sm text-blue-600 hover:text-blue-800 hover:underline truncate block"
+      className="d-block small text-truncate text-primary"
     >
       {name}
     </a>

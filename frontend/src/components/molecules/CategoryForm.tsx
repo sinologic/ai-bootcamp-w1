@@ -19,7 +19,7 @@ export function CategoryForm({ onSubmit }: CategoryFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
+    <form onSubmit={handleSubmit} className="d-flex gap-2">
       <Input
         value={name}
         onChange={(e) => setName(e.target.value)}

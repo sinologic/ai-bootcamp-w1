@@ -13,6 +13,7 @@ const config: Config = {
   },
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
+    "\\.(css)$": "<rootDir>/__mocks__/styleMock.js",
   },
   testPathIgnorePatterns: ["/node_modules/", "/.next/"],
 };

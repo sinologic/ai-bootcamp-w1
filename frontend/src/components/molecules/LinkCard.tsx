@@ -26,7 +26,7 @@ export function LinkCard({ link, onDelete, onUpdate }: LinkCardProps) {
 
   if (editing) {
     return (
-      <Card className="p-3 flex flex-col gap-2">
+      <Card className="p-3 d-flex flex-column gap-2">
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -39,7 +39,7 @@ export function LinkCard({ link, onDelete, onUpdate }: LinkCardProps) {
           placeholder="URL"
           aria-label="URL"
         />
-        <div className="flex gap-2">
+        <div className="d-flex gap-2">
           <Button size="sm" onClick={handleSave}>
             Save
           </Button>
@@ -52,9 +52,9 @@ export function LinkCard({ link, onDelete, onUpdate }: LinkCardProps) {
   }
 
   return (
-    <Card className="p-3 flex items-center justify-between gap-2">
+    <Card className="p-3 d-flex align-items-center justify-content-between gap-2">
       <LinkItem name={link.name} url={link.url} />
-      <div className="flex gap-1 shrink-0">
+      <div className="d-flex gap-1 flex-shrink-0">
         <Button size="sm" variant="ghost" onClick={() => setEditing(true)}>
           Edit
         </Button>

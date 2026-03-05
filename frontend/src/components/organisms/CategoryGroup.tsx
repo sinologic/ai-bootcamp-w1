@@ -24,8 +24,8 @@ export function CategoryGroup({
 }: CategoryGroupProps) {
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="flex items-center gap-2">
+      <CardHeader className="d-flex flex-row align-items-center justify-content-between pb-2">
+        <CardTitle className="d-flex align-items-center gap-2">
           <CategoryBadge name={category.name} />
           <span className="text-sm text-muted-foreground">
             {category.links.length} link{category.links.length !== 1 ? "s" : ""}
@@ -36,7 +36,7 @@ export function CategoryGroup({
           label="Remove"
         />
       </CardHeader>
-      <CardContent className="flex flex-col gap-2">
+      <CardContent className="d-flex flex-column gap-2">
         {category.links.map((link) => (
           <LinkCard
             key={link.id}
