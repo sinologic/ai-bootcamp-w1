@@ -72,16 +72,16 @@ ai-bootcamp-w1/
 │   │   ├── app/
 │   │   │   ├── layout.tsx     # Root layout
 │   │   │   ├── page.tsx       # Dashboard page
-│   │   │   └── globals.css    # Tailwind + shadcn styles
+│   │   │   └── globals.css    # Bootstrap import + custom overrides
 │   │   ├── components/
-│   │   │   ├── ui/            # shadcn/ui (button, card, dialog, input, label, select, badge)
+│   │   │   ├── ui/            # Bootstrap-styled primitives (button, card, dialog, input, label, select, badge)
 │   │   │   ├── atoms/         # LinkItem, CategoryBadge, DeleteButton
 │   │   │   ├── molecules/     # LinkCard, LinkForm, CategoryForm
 │   │   │   └── organisms/     # CategoryGroup, Dashboard
 │   │   ├── lib/
 │   │   │   ├── api.ts         # Fetch wrapper (7 functions)
 │   │   │   ├── types.ts       # Category, Link interfaces
-│   │   │   └── utils.ts       # cn() utility
+│   │   │   └── utils.ts       # cn() utility (clsx only, no tailwind-merge)
 │   │   └── hooks/
 │   │       └── useCategories.ts  # State management hook
 │   ├── __tests__/             # Mirrors src/components structure
@@ -118,5 +118,7 @@ All errors return `{"error": "message"}`. CORS enabled for `localhost:3000`.
 - Backend uses app factory pattern (`create_app(config_name)`)
 - Frontend API base URL configurable via `NEXT_PUBLIC_API_URL` env var (defaults to `http://localhost:5000`)
 - `useCategories` hook handles all CRUD state with automatic refresh after mutations
-- Dashboard renders a responsive grid: 1 col (mobile) → 2 → 3 → 4 cols (xl)
+- Dashboard uses Bootstrap's `row`/`col` grid: `col-12` → `col-md-6` → `col-lg-4` → `col-xl-3`
+- UI components use `class-variance-authority` (CVA) for variant styling with Bootstrap classes
+- Jest uses a CSS mock (`__mocks__/styleMock.js`) to handle Bootstrap CSS imports
 - Tests import `@testing-library/jest-dom` directly in each test file
